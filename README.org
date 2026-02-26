@@ -1,0 +1,20 @@
+* DuckDB Interval Test Case
+
+A repro case to show that DuckDB returns a ~String~ type.
+
+* Output
+
+#+begin_src
+=== DuckDB ===
+getColumnType() := 2000
+getString() := 08:00:00
+getObject() := 08:00:00
+getClass() := class java.lang.String
+
+=== PostgreSQL ===
+getColumnType() := 1111
+getString() := 08:00:00
+getObject() := 0 years 0 mons 0 days 8 hours 0 mins 0.0 secs
+getClass() := class org.postgresql.util.PGInterval
+
+#+end_src
