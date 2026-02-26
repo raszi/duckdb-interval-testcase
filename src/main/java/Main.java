@@ -33,6 +33,8 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         checkInterval("DuckDB", "jdbc:duckdb:");
-        checkInterval("PostgreSQL", "jdbc:postgresql://localhost:5432/postgres");
+
+        String pgUrl = System.getenv().getOrDefault("PG_URL", "jdbc:postgresql://localhost:5432/postgres");
+        checkInterval("PostgreSQL", pgUrl);
     }
 }
